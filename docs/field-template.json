@@ -1,0 +1,7 @@
+{
+ "approvedBy": "",
+ "stops": [{"id":"","name":"","lat":null,"lng":null,"radius":null},{"id":"","name":"","lat":null,"lng":null,"radius":null}],
+ "routes":[{"id":"","destination":"","cycle":null,"stops":["",""],"minutes":[null]}],
+ "users":[{"id":"office","role":"admin"},{"id":"dispatch","role":"dispatcher"},{"id":"crew1","role":"driver"},{"id":"crew2","role":"conductor"}],
+ "assignments":[{"bus":null,"capacity":null,"device":"","driver":"crew1","conductor":"crew2","route":""}]
+}

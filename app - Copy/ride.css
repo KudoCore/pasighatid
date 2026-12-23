@@ -1,0 +1,470 @@
+body {
+  --paper: #f4f7fb;
+  --navy: #0b2b58;
+  background: var(--paper);
+}
+header {
+  background: #0b2b58;
+  margin-bottom: 28px;
+}
+.wave {
+  display: none;
+}
+.top {
+  height: 76px;
+}
+.home {
+  border: 0;
+  gap: 24px;
+  background: none;
+  overflow: visible;
+  align-items: start;
+}
+.finder,
+.mapbox,
+.paper,
+.page {
+  border: 1px solid #dae3ec;
+  border-radius: 22px;
+  background: white;
+}
+.finder {
+  padding: 28px 32px 16px;
+  min-height: 0;
+}
+.finder h1 {
+  font-family: inherit;
+  font-weight: 750;
+  font-size: clamp(30px, 3.1vw, 46px);
+  letter-spacing: -0.045em;
+  margin: 8px 0 18px;
+  line-height: 1.1;
+}
+.finder h1:focus {
+  outline: none;
+}
+.eyebrow {
+  letter-spacing: 0.5px;
+  font-size: 13px;
+}
+.combo,
+.primary,
+.mapActions button,
+.legend,
+.zoom,
+.routeList {
+  border-radius: 13px;
+}
+.combo {
+  background: #f5f8fc;
+  border-color: #c9d7e7;
+  margin-bottom: 10px;
+}
+.combo input {
+  background: none;
+}
+.location {
+  margin: 2px 0 10px;
+  height: 44px;
+}
+.mapbox {
+  overflow: hidden;
+  min-height: 650px;
+  align-self: stretch;
+}
+.home .mapbox {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100svh - 36px);
+}
+.departures > .spread {
+  margin-bottom: 12px;
+}
+.departures small {
+  color: #536880;
+}
+.departures h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.nextRide {
+  background: #0e3975;
+  color: white;
+  border-radius: 18px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 19px 20px 10px;
+}
+.nextRide:before {
+  content: "";
+  position: absolute;
+  inset: auto -10% 27% 36%;
+  height: 36%;
+  border-radius: 60% 0 0;
+  background: #175197;
+  transform: skewY(-10deg);
+  z-index: -2;
+}
+.coach {
+  position: absolute;
+  right: 2%;
+  top: 11%;
+  width: 44%;
+  height: 58%;
+  background: url(/coach.svg) center right/contain no-repeat;
+  z-index: -1;
+}
+.tripTitle,
+.seats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.tripTitle {
+  font-size: 17px;
+  font-weight: 550;
+}
+.tripTitle strong {
+  font-size: 20px;
+}
+.rideTime {
+  font: 400 72px/1 var(--display);
+  margin: 6px 0 12px;
+}
+.rideTime span {
+  font-size: 0.56em;
+}
+.rideTime small {
+  font:
+    650 18px/1.2 "Source Sans 3 Variable",
+    sans-serif;
+  color: inherit;
+  display: block;
+  max-width: 55%;
+  padding: 8px 0;
+}
+.seats {
+  font-size: 15px;
+  gap: 10px;
+}
+.state {
+  margin: 0;
+}
+.nextRide .state {
+  background: #daf8eb;
+  color: #035f44;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.nextRide .limited {
+  background: #ffedba;
+  color: #744000;
+}
+.nextRide .full,
+.nextRide .unknown {
+  background: #ffe3e1;
+  color: #8f2525;
+}
+.rideInfo {
+  font-size: 14px;
+}
+.rideInfo summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 600;
+}
+.rideInfo a {
+  display: block;
+  color: inherit;
+  padding: 10px 0;
+}
+.laterRide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 16px 2px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.laterRide .rideTime {
+  font-size: 36px;
+  grid-column: 2;
+  grid-row: 1/3;
+  margin: 0;
+  text-align: right;
+}
+.laterRide .rideTime small {
+  max-width: 115px;
+  font-size: 15px;
+}
+.laterRide .seats {
+  color: #556b84;
+  margin-top: 3px;
+}
+.laterRide details {
+  grid-column: 1/-1;
+  color: var(--link);
+}
+.waiting {
+  margin: 14px 0 4px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.ops .tabs {
+  background: white;
+  padding: 6px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.tabs button {
+  border-radius: 10px;
+}
+.ops h1 {
+  font:
+    750 34px/1.2 "Source Sans 3 Variable",
+    sans-serif;
+  letter-spacing: -1px;
+}
+.ops .stopRow {
+  border: 0;
+  border-radius: 10px;
+}
+.ops .stopRow[aria-pressed="true"] {
+  background: #e5f2ff;
+  box-shadow: inset 4px 0 #118df0;
+}
+.ops .paper > h2 {
+  letter-spacing: -0.5px;
+}
+.ops .paper input,
+.ops .paper select {
+  border-radius: 10px;
+}
+.ops .notice {
+  border-radius: 12px;
+}
+.ops .guide {
+  font-size: 17px;
+  color: #405c7b;
+  margin: -10px 0 18px;
+}
+.ops .load {
+  font-size: 24px;
+  background: #eef6ff;
+  padding: 14px;
+  border-radius: 12px;
+}
+.ops .load .state {
+  margin-left: 14px;
+  font-size: 16px;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pullIn {
+  from {
+    opacity: 0;
+    transform: translateX(22%) translateY(-5%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.5) translateY(-16px) rotate(-45deg);
+  }
+  to {
+    transform: translateY(-11px) rotate(-45deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .departures,
+  .paper,
+  .page,
+  .routeList,
+  #options,
+  .rideTime,
+  .choice,
+  .notice {
+    animation: reveal 0.25s ease-out both;
+  }
+  .coach {
+    animation: pullIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .drop {
+    animation: settle 0.35s ease-out;
+  }
+  button {
+    transition:
+      transform 0.18s,
+      background 0.18s;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+  .primary:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 1100px) {
+  .home {
+    gap: 14px;
+  }
+  .finder {
+    padding: 22px 18px;
+  }
+  .nextRide {
+    padding: 16px;
+  }
+  .mapActions {
+    inset: 12px 12px auto;
+  }
+  .legend {
+    bottom: 22px;
+  }
+  .zoom {
+    bottom: 86px;
+  }
+}
+@media (max-width: 850px) {
+  .home {
+    grid-template-columns: 1fr 1fr;
+  }
+  .seats {
+    font-size: 14px;
+  }
+  .coach {
+    width: 38%;
+  }
+  .nextRide .rideTime {
+    font-size: 58px;
+  }
+  .tripTitle strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    background: white;
+  }
+  .top {
+    height: 66px;
+  }
+  header {
+    margin-bottom: 0;
+  }
+  .finder {
+    padding: 22px 0 0;
+    border: none;
+  }
+  .finder h1 {
+    font-size: clamp(29px, 8.7vw, 39px);
+  }
+  .home .mapbox {
+    position: relative;
+    top: 0;
+    margin: 24px -16px 0;
+    border-radius: 0;
+    min-height: 480px;
+  }
+  .sticky {
+    border-radius: 24px;
+    width: fit-content;
+    padding: 0 24px;
+    bottom: 14px;
+    margin-inline: auto;
+    box-shadow: 0 3px 12px #0e2f6640;
+  }
+  .paper,
+  .page {
+    border: none;
+  }
+  .ops .tabs {
+    flex-wrap: nowrap;
+    overflow: auto;
+    border: none;
+  }
+  .tabs button {
+    flex-shrink: 0;
+  }
+  .ops .spread h1 {
+    font-size: 27px;
+  }
+  .ops .mapbox {
+    margin-top: 18px;
+    min-height: 420px;
+  }
+  .coach {
+    width: 42%;
+  }
+  .rideTime small {
+    font-size: 16px;
+  }
+  .laterRide .rideTime {
+    font-size: 31px;
+  }
+  .nextRide .rideTime {
+    font-size: 64px;
+  }
+  .signin {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .laterRide {
+    padding: 10px 0 6px;
+  }
+  .laterRide .rideInfo summary {
+    padding: 7px 0;
+  }
+  .sticky {
+    bottom: 6px;
+  }
+  .finder .location {
+    margin-bottom: 2px;
+  }
+  .home .mapbox {
+    margin-top: 65px;
+  }
+}
+@media (min-width: 761px) {
+  .home .mapbox {
+    max-height: calc(100svh - 124px);
+    height: calc(100svh - 124px);
+  }
+}
+@media (max-width: 360px) {
+  .demo {
+    letter-spacing: -0.2px;
+  }
+  .top .lang {
+    gap: 4px;
+  }
+  .top .lang a {
+    font-size: 13px;
+  }
+  .brand span {
+    font-size: 26px;
+  }
+  .rideTime small {
+    max-width: 56%;
+  }
+  .laterRide .seats {
+    gap: 5px;
+  }
+}

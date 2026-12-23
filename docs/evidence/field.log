@@ -1,0 +1,9 @@
+Field roster created
+▲ Next.js 16.5.3
+- Local:         http://127.0.0.1:3217
+- Network:       http://127.0.0.1:3217
+✓ Ready in 347ms
+✓ Running next.config.mjs took 27ms
+Isolation and assignment passed
+Browser position to public ETA passed
+Stale fix rejection, boarding, reconciliation and repeat trip passed

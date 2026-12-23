@@ -1,0 +1,1868 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pasig HATID",
+    "version": "1.1.0",
+    "description": "ISO 8601 UTC. Writes require matching Origin, JSON and a unique UUID. Retry identical payload. Staff SSE requires a cookie and returns Operations. Masked record pages have 100 rows. Admin CSV uses csv=1."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/arrivals": {
+      "get": {
+        "summary": "Public \u00b7 arrivals",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Arrivals"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations": {
+      "get": {
+        "summary": "Signed-in staff \u00b7 operations",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operations"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stream": {
+      "get": {
+        "summary": "Public or ?staff=1 authenticated \u00b7 stream",
+        "security": [],
+        "parameters": [
+          {
+            "name": "staff",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "$ref": "#/components/schemas/Arrivals"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/passengers": {
+      "get": {
+        "summary": "Admin \u00b7 passengers",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "csv",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports": {
+      "get": {
+        "summary": "Admin or dispatcher (no export for dispatcher) \u00b7 reports",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "csv",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "summary": "Admin \u00b7 audit",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "csv",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries": {
+      "post": {
+        "summary": "Public \u00b7 enquiries",
+        "security": [],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 1500
+                  }
+                },
+                "required": [
+                  "id",
+                  "email",
+                  "body"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/presence": {
+      "post": {
+        "summary": "Admin simulator \u00b7 presence",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "rider": {
+                    "type": "string"
+                  },
+                  "consent": {
+                    "type": "boolean"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lng": {
+                    "type": "number"
+                  },
+                  "accuracy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "rider",
+                  "consent"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/telemetry": {
+      "post": {
+        "summary": "Admin simulator \u00b7 telemetry",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lng": {
+                    "type": "number"
+                  },
+                  "stop": {
+                    "type": "string"
+                  },
+                  "accuracy": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/commands": {
+      "post": {
+        "summary": "Dispatcher \u00b7 commands",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "confirm": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "body",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/messages": {
+      "post": {
+        "summary": "Assigned driver or dispatcher \u00b7 messages",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "body": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "body"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receipt": {
+      "post": {
+        "summary": "Assigned driver \u00b7 receipt",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "command": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "command"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trips": {
+      "post": {
+        "summary": "Assigned driver \u00b7 trips",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "ack",
+                      "start",
+                      "complete"
+                    ]
+                  },
+                  "command": {
+                    "type": "integer"
+                  },
+                  "confirm": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "action",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/scans": {
+      "post": {
+        "summary": "Assigned driver or conductor \u00b7 scans",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "pass": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "board",
+                      "alight"
+                    ]
+                  },
+                  "manual": {
+                    "type": "boolean"
+                  },
+                  "declared": {
+                    "type": "boolean"
+                  },
+                  "link": {
+                    "type": "integer"
+                  },
+                  "separate": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "kind"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corrections": {
+      "post": {
+        "summary": "Conductor \u00b7 corrections",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "delta": {
+                    "type": "integer",
+                    "enum": [
+                      -1,
+                      1
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "Missed scan",
+                      "No pass",
+                      "Count correction"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "delta",
+                  "reason"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/devices": {
+      "post": {
+        "summary": "Admin simulator \u00b7 devices",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "device": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "tamper",
+                      "power loss",
+                      "reset",
+                      "health ok",
+                      "hotspot down",
+                      "restore",
+                      "silent"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "device",
+                  "action"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sync": {
+      "post": {
+        "summary": "Assigned crew or admin \u00b7 sync",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stops": {
+      "post": {
+        "summary": "Admin \u00b7 stops",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lng": {
+                    "type": "number"
+                  },
+                  "radius": {
+                    "type": "integer"
+                  },
+                  "confirm": {
+                    "type": "boolean"
+                  },
+                  "edit": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "slug",
+                  "name",
+                  "lat",
+                  "lng",
+                  "radius"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings": {
+      "post": {
+        "summary": "Admin \u00b7 settings",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "accuracy": {
+                    "type": "integer"
+                  },
+                  "dwell": {
+                    "type": "integer"
+                  },
+                  "exit_seconds": {
+                    "type": "integer"
+                  },
+                  "timeout": {
+                    "type": "integer"
+                  },
+                  "urgent": {
+                    "type": "integer"
+                  },
+                  "limited": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "accuracy",
+                  "dwell",
+                  "exit_seconds",
+                  "timeout",
+                  "urgent",
+                  "limited"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "post": {
+        "summary": "Admin \u00b7 users",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "username": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "driver",
+                      "dispatcher",
+                      "admin",
+                      "conductor"
+                    ]
+                  },
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "username",
+                  "role",
+                  "enabled"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fleet": {
+      "post": {
+        "summary": "Admin \u00b7 fleet",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "bus": {
+                    "type": "integer"
+                  },
+                  "capacity": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "bus",
+                  "capacity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reveal": {
+      "post": {
+        "summary": "Admin \u00b7 reveal",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "event": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "event"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "post": {
+        "summary": "Optional consented public finder_submit only",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "consent": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "consent"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "recorded boolean, false when unconfigured"
+          }
+        }
+      }
+    },
+    "/position": {
+      "post": {
+        "summary": "Field only \u00b7 assigned crew GPS",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lng": {
+                    "type": "number"
+                  },
+                  "accuracy": {
+                    "type": "number"
+                  },
+                  "sampled": {
+                    "type": "integer",
+                    "description": "Unix epoch milliseconds"
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "lat",
+                  "lng",
+                  "accuracy",
+                  "sampled"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/repeat": {
+      "post": {
+        "summary": "Field only \u00b7 administrator prepares the next identical run",
+        "security": [
+          {
+            "Session": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401 sign in, 403 forbidden, 404 unknown, 409 conflict, 413 too large, 422 validation, 429 throttled, 503 retry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "trip": {
+                    "type": "integer"
+                  },
+                  "confirm": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "trip",
+                  "confirm"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "next-auth.session-token"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "record": {
+            "type": "object",
+            "properties": {
+              "rider": {
+                "type": "string"
+              },
+              "pass_name": {
+                "type": "string"
+              }
+            }
+          },
+          "saved": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Stop": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "radius": {
+            "type": "integer"
+          },
+          "waiting": {
+            "type": "integer"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Bus": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "onboard": {
+            "type": "integer"
+          },
+          "capacity": {
+            "type": "integer"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "lng": {
+            "type": "number"
+          },
+          "fix": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tracking": {
+            "type": "boolean"
+          },
+          "route": {
+            "type": "string"
+          },
+          "stop": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "etas": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minutes": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "Arrivals": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "limited": {
+            "type": "integer"
+          },
+          "urgent": {
+            "type": "integer"
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Stop"
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Route"
+            }
+          },
+          "buses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bus"
+            }
+          }
+        },
+        "required": [
+          "at",
+          "stops",
+          "routes",
+          "buses"
+        ]
+      },
+      "Operations": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Arrivals"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          },
+          "trips": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "bus": {
+                  "type": "integer"
+                },
+                "driver": {
+                  "type": "string"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "stop": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "trip": {
+                  "type": "integer"
+                },
+                "actor": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "delivered": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "ack": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "trip": {
+                  "type": "integer"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string"
+          },
+          "uniqueRiders": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "trip": {
+                  "type": "integer"
+                },
+                "route": {
+                  "type": "string"
+                },
+                "stop": {
+                  "type": "string"
+                },
+                "hr": {
+                  "type": "integer"
+                },
+                "boarded": {
+                  "type": "integer"
+                },
+                "alighted": {
+                  "type": "integer"
+                },
+                "corrected": {
+                  "type": "integer"
+                },
+                "occupancy": {
+                  "type": "number"
+                },
+                "residents": {
+                  "type": "integer"
+                },
+                "declared": {
+                  "type": "integer"
+                },
+                "unknowns": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "sample": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

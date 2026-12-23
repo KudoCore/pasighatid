@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 185">
+<defs>
+<linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#416b97"/><stop offset=".8" stop-color="#0c2548"/></linearGradient>
+<linearGradient id="side" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#b6dbfa"/></linearGradient>
+<g id="wheel"><ellipse rx="17" ry="21" fill="#0b1e3f"/><ellipse rx="10" ry="13" fill="#91abc8"/><ellipse rx="6" ry="8" fill="#354f70"/><circle r="3" fill="#e7f4ff"/></g>
+</defs>
+<ellipse cx="159" cy="160" rx="145" ry="13" fill="#021739" opacity=".42"/>
+<path fill="#c3eaff" d="M47 42L156 9Q173 4 189 8L271 19Q290 23 290 41V140L170 161H38Z"/>
+<path fill="#7599b4" d="M57 38L151 12L242 18L147 36Z"/>
+<path d="M40 46L175 17Q193 12 210 16L280 25Q295 28 295 47V138Q294 144 278 146L153 165L27 152Z" fill="url(#side)"/>
+<path d="M146 40L271 24Q288 22 293 39V89L145 106Z" fill="url(#glass)"/>
+<path d="M167 40V105M202 34V102M234 30V100M263 26V94" stroke="#98b8d7" stroke-width="4"/>
+<path fill="#d0efff" opacity=".14" d="M210 34L177 100H204L237 30M271 30L241 94H256L285 30"/>
+<path d="M141 121C188 86 233 148 295 97V139L146 163Z" fill="#118df0"/>
+<path d="M143 132C193 95 232 161 295 110V141L146 164Z" fill="#024caa"/>
+<path d="M161 48L194 42V146L161 151Z" fill="#112d4b" stroke="white" stroke-width="3"/>
+<path d="M177 46V148" stroke="#7497b6" stroke-width="2"/>
+<use href="#wheel" x="216" y="141"/><use href="#wheel" x="277" y="131" transform="translate(30 16) scale(.88)"/>
+<path d="M20 141L27 59Q28 35 46 32L131 35Q151 36 152 57L154 151Q152 164 136 165L34 158Q18 155 20 141" fill="#f6fcff"/>
+<path d="M24 106L31 56Q33 39 46 39L130 42Q143 43 145 58L148 112Z" fill="#0b2446"/>
+<text x="89" y="58" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" letter-spacing="2" fill="#ffe6a1">PASIG</text>
+<path fill="url(#glass)" d="M36 62L140 65L143 106L30 101Z"/>
+<path fill="white" opacity=".13" d="M65 63L39 101L64 102L91 64M118 65L93 104L104 105L129 65"/>
+<path d="M30 75H15V95M143 78H158V98" stroke="#091f3d" fill="none" stroke-width="6" stroke-linecap="round"/>
+<path d="M21 117Q81 140 153 124V145Q153 163 140 163L29 156Q18 154 21 117" fill="#118df0"/>
+<path d="M22 135Q76 153 153 141V155L148 162L25 156Z" fill="#053d8a"/>
+<path d="M27 125L50 132L54 141L27 135M144 132L120 136L115 145L145 141" fill="#fcfeff"/>
+<path d="M63 134L110 137" stroke="#112e59" stroke-width="6" stroke-linecap="round"/>
+<path d="M35 156V162Q44 170 55 164L56 157M126 162V170Q137 175 148 169L149 162" fill="#081e3c"/>
+<rect x="74" y="147" width="24" height="7" rx="2" fill="#ffcd59"/>
+</svg>

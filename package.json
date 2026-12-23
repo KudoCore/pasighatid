@@ -1,0 +1,40 @@
+{
+  "name": "pasig-hatid",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "db": "node db/local.mjs",
+    "reset": "node --env-file=.env.local db/reset.mjs",
+    "lint": "eslint app lib",
+    "check": "tsc --noEmit",
+    "test": "node --env-file=.env.local --experimental-strip-types --test tests/*.test.mjs",
+    "worker": "node --env-file=.env.local db/worker.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "@fontsource/squada-one": "^5.3.1",
+    "bcryptjs": "^3.0.3",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "next-auth": "^4.24.15",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  }
+}

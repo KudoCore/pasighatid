@@ -1,0 +1,36 @@
+create schema if not exists hatid;
+set search_path=hatid;
+create table roles(role text primary key);
+insert into roles values('driver'),('conductor'),('dispatcher'),('admin');
+create table users(id text primary key,role text references roles not null,hash text not null,enabled boolean default true, revision int default 1);
+create table settings(id int primary key default 1 check(id=1), accuracy int default 30,dwell int default 0,exit_seconds int default 30,timeout int default 900,urgent int default 12,limited int default 2);
+insert into settings default values;
+create table stops(id text primary key,name text unique not null,lat float8 check(lat between -90 and 90),lng float8 check(lng between -180 and 180),radius int check(radius between 10 and 500),verified boolean default false);
+create table routes(id text primary key,destination text not null,cycle int check(cycle>0));
+create table route_stops(route text references routes, stop text references stops, seq int not null,primary key(route,stop),unique(route,seq));
+create table travel(route text,stop text,minutes float8,at timestamptz default now(),foreign key(route,stop) references route_stops);
+create table vehicles(id int primary key,capacity int not null default 28, onboard int default 0 check(onboard between 0 and capacity),lat float8,lng float8,fix timestamptz,gps boolean default true,feed boolean default true);
+create table trips(id serial primary key,bus int references vehicles,driver text references users,conductor text references users,route text references routes,stop text references stops,state text default 'Ready' check(state in ('Ready','Assigned','Confirmed','On-Going Trip','Trip Completed')),started timestamptz,ended timestamptz);
+create unique index one_bus on trips(bus) where ended is null;
+create unique index one_driver on trips(driver) where ended is null;
+create function locked() returns trigger language plpgsql as $$ begin if old.ended is not null then raise exception 'locked'; end if; return new; end $$;
+create trigger lock before update or delete on trips for each row execute function locked();
+create table devices(id text primary key,bus int unique references vehicles,stop text unique references stops,check(num_nonnulls(bus,stop)=1),power boolean default true,hotspot boolean default true,maintenance boolean default false,heartbeat timestamptz default now(),feed bool default true);
+create table waiting(rider text primary key,stop text references stops,first_seen timestamptz default now(),seen timestamptz default now(),outside timestamptz,active bool default false);
+create table requests(id uuid primary key,actor text,kind text,bodyhash text,at timestamptz default now(),result jsonb);
+create table events(id serial primary key,trip int references trips, stop text references stops,kind text check(kind in ('board','alight','correction')),delta int,rider text,pass_name text,residency text default 'unknown',actor text references users,reason text,after_count int,at timestamptz default now(),link int unique references events, request uuid unique references requests);
+create table commands(id serial primary key,trip int references trips,body text,actor text references users,at timestamptz default now(),delivered timestamptz,ack timestamptz);
+create table messages(id serial primary key,trip int references trips,actor text references users,body text,at timestamptz default now());
+create table alerts(id serial primary key,body text,at timestamptz default now(),key text unique,trip int references trips,admin bool default false);
+create table reports(day date primary key,data jsonb,at timestamptz default now());
+create table samples(route text references routes,stop text references stops,at timestamptz,load int,seats int,waiting int,unserved int,primary key(route,stop,at));
+create table enquiries(id uuid primary key,email text,body text,at timestamptz default now());
+create table audit(id serial primary key,actor text,kind text,object text,reason text,before_value text,after_value text,at timestamptz default now());
+create table exceptions(id serial primary key,trip int references trips,reason text,request uuid references requests,at timestamptz default now());
+create table pending(id uuid primary key,trip int references trips,actor text references users,kind text,payload jsonb,at timestamptz default now());
+create view demand as select s.*,count(w.rider)::int waiting from stops s cross join settings c left join waiting w on s.id=w.stop and w.active and w.seen>now()-make_interval(secs=>c.timeout) and (outside is null or outside>now()-make_interval(secs=>c.exit_seconds)) group by s.id;
+create view fleet as select v.*,t.route,t.stop,t.state,t.id trip,t.driver,t.conductor,d.hotspot,d.power,d.maintenance,coalesce(v.gps and v.fix>now()-interval '3 minutes' and d.power and not d.maintenance and d.hotspot and d.heartbeat>now()-interval '3 minutes',false) tracking from trips t join vehicles v on t.bus=v.id join devices d on d.bus=v.id where t.ended is null;
+create view volumes as select e.*,t.route,(e.at at time zone 'Asia/Manila')::date as day,extract(hour from e.at at time zone 'Asia/Manila')::int hr from events e join trips t on t.id=e.trip;
+create function daily(d date) returns jsonb language sql as $$
+select jsonb_build_object('day',d,'rows',coalesce(jsonb_agg(v order by route,stop,hr),'[]'),'uniqueRiders',(select count(distinct rider) from volumes where day=d and kind='board'),'healthEvents',(select count(*) from audit where (at at time zone 'Asia/Manila')::date=d and kind in ('devices','telemetry'))) from
+(select trip,route,stop,hr,count(*) filter(where kind='board') boarded,count(*) filter(where kind='alight') alighted,coalesce(sum(delta) filter(where kind='correction'),0) corrected,count(*) filter(where kind='board' and residency='resident') residents,count(*) filter(where kind='board' and residency='declared') declared,count(*) filter(where kind='board' and residency='unknown') unknowns,sum(delta) net_change,count(link) linked,round(avg(after_count),2) occupancy from volumes where day=d group by trip,route,stop,hr)v $$;
